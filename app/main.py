@@ -1,15 +1,12 @@
-from app.agent import run_assistant
-from fastapi import FastAPI
-from pydantic import BaseModel
-from dotenv import load_dotenv
-import os
-from openai import OpenAI
 from typing import List
 
-load_dotenv()
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+from app.agent import create_openai_client, run_assistant
 
 app = FastAPI()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = create_openai_client()
 
 class ChatRequest(BaseModel):
     message: str

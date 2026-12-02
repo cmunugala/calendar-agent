@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from typing import Optional
 from zoneinfo import ZoneInfo
 
-from dotenv import load_dotenv
+from dotenv import dotenv_values, load_dotenv
 from openai import OpenAI, pydantic_function_tool
 from pydantic import BaseModel, Field
 
@@ -19,6 +19,11 @@ from app.utils.google_calendar_utils import (
 )
 
 load_dotenv()
+
+
+def create_openai_client() -> OpenAI:
+    api_key = dotenv_values().get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")
+    return OpenAI(api_key=api_key)
 
 
 # define pydantic models for responses
@@ -254,7 +259,7 @@ def run_assistant(client, messages: list, user_timezone: str):
 
 
 def main():
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    client = create_openai_client()
     current_date = datetime.now().strftime("%Y-%m-%d")
     user_timezone = get_calendar_timezone()
 
